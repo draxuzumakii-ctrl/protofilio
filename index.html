@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Komang Edi Mahendra // Portofolio PKL</title>
+  <meta name="description" content="Portofolio PKL I Komang Edi Mahendra — Siswa SMK TI Bali Global Karangasem, jurusan TJKT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a1a1a;
+      --surface: #f4eee0;
+      --surface-paper: #ede4d3;
+      --surface-container: #e6ddc9;
+      --yellow: #FFE600;
+      --white: #fffdf7;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+    body {
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--surface);
+      color: var(--primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'Space Mono', monospace; }
+
+    /* ==== SVG ICON SYSTEM ==== */
+    .icon {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-md { width: 18px; height: 18px; }
+    .icon-lg { width: 22px; height: 22px; }
+
+    /* ==== SPLASH SCREEN (ULTRA SMOOTH) ==== */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at center, #ede4d3 0%, #d8ccb6 65%, #bfb093 100%);
+      transition: transform 0.95s var(--ease-out-expo), opacity 0.7s ease;
+      font-family: 'Space Mono', monospace;
+      cursor: pointer;
+    }
+    #splash.hide {
+      transform: translateY(-100%);
+      opacity: 0.95;
+      pointer-events: none;
+    }
+    .splash-box {
+      width: min(92%, 560px);
+      border: 3px solid var(--primary);
+      background: rgba(255, 253, 247, 0.94);
+      padding: 26px;
+      box-shadow: 8px 8px 0 var(--primary);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    #splash:hover .splash-box { transform: translate(-2px, -2px); }
+    .splash-dots {
+      display: flex; gap: 7px; align-items: center;
+      border-bottom: 2px dashed var(--primary); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .splash-dots span {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid var(--primary);
+    }
+    .splash-dots span:nth-child(1) { background: #c45d1a; }
+    .splash-dots span:nth-child(2) { background: var(--yellow); }
+    .splash-dots span:nth-child(3) { background: #d8ccb6; }
+    .splash-dots .path {
+      margin-left: auto; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .splash-logo {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: var(--yellow);
+      padding: 6px 14px; font-size: 1.3rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px;
+    }
+    .splash-term { font-size: 13px; line-height: 1.85; min-height: 96px; font-weight: 700; }
+    .splash-term p {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: termFadeIn 0.35s var(--ease-out-expo) forwards;
+    }
+    @keyframes termFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .splash-term .p { color: #c45d1a; font-weight: 900; margin-right: 6px; }
+    .splash-hint {
+      margin-top: 14px; font-size: 11px; opacity: 0.7;
+      text-align: right; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    }
+
+    /* ==== HEADER ==== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: var(--white);
+      border-bottom: 3px solid var(--primary);
+      box-shadow: 0 3px 0 0 #000;
+      transition: background 0.3s ease;
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 16px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-weight: 900; padding: 6px 12px;
+      border: 2px solid var(--primary);
+      box-shadow: 3px 3px 0 var(--yellow);
+      text-decoration: none; font-size: 15px;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+    .logo:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--yellow);
+    }
+    nav { display: flex; gap: 8px; }
+    nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      background: var(--surface-paper);
+      border: 2px solid var(--primary);
+      box-shadow: 2px 2px 0 #000;
+      color: var(--primary);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+    nav a:hover {
+      background: var(--yellow);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #000;
+    }
+    nav a:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #000;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center; gap: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px; font-weight: 900;
+      padding: 7px 12px;
+      background: var(--yellow);
+      border: 2px solid var(--primary);
+      box-shadow: 2px 2px 0 #000;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .menu-toggle:active { transform: translate(1px, 1px); }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-flex; }
+      nav {
+        display: flex;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 3px solid var(--primary);
+        padding: 14px 16px;
+        flex-direction: column;
+        gap: 8px;
+        opacity: 0;
+        transform: translateY(-12px);
+        pointer-events: none;
+        transition: opacity 0.3s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+      }
+      nav.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      nav a { justify-content: center; padding: 11px; }
+    }
+
+    .hazard {
+      height: 10px; width: 100%;
+      border-bottom: 2px solid var(--primary);
+      background: repeating-linear-gradient(45deg, var(--yellow) 0 10px, #000 10px 20px);
+    }
+
+    main { padding-top: 64px; }
+
+    /* ==== SECTION & CARDS ==== */
+    section {
+      padding: 64px 16px;
+      border-bottom: 3px solid var(--primary);
+      max-width: 100%;
+      scroll-margin-top: 64px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 24px; font-weight: 900;
+      text-transform: uppercase;
+      padding-bottom: 12px; margin-bottom: 28px;
+      border-bottom: 3px solid var(--primary);
+    }
+    @media (min-width: 640px) { .section-title { font-size: 32px; } }
+    @media (min-width: 768px) { section { padding: 80px 24px; } }
+
+    .card {
+      background: var(--white);
+      border: 3px solid var(--primary);
+      box-shadow: 5px 5px 0 #000;
+      padding: 22px;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+    }
+    .card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 #000;
+    }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px;
+      border: 2px solid var(--primary);
+      background: var(--white);
+      box-shadow: 2px 2px 0 #000;
+      margin: 3px;
+      transition: transform 0.25s var(--ease-spring), background 0.2s ease;
+    }
+    .tag:hover { transform: translateY(-2px); }
+    .tag.yellow { background: var(--yellow); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px; font-weight: 900;
+      text-transform: uppercase;
+      padding: 11px 20px;
+      border: 3px solid var(--primary);
+      background: var(--primary); color: var(--white);
+      box-shadow: 4px 4px 0 var(--yellow);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .btn:hover {
+      background: var(--yellow); color: var(--primary);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #000;
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000;
+    }
+    .btn.outline {
+      background: var(--white); color: var(--primary);
+      box-shadow: 4px 4px 0 #000;
+    }
+    .btn.outline:hover {
+      background: var(--surface-container);
+      box-shadow: 6px 6px 0 #000;
+    }
+
+    /* ==== HERO ==== */
+    #hero { background: var(--surface-paper); min-height: calc(100vh - 74px); display: flex; align-items: center; }
+    .hero-grid {
+      display: grid; gap: 36px;
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.4fr 1fr; }
+    }
+    .badge-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; font-weight: 900;
+      padding: 5px 12px;
+      background: var(--primary); color: var(--white);
+      border: 2px solid var(--primary);
+      box-shadow: 3px 3px 0 var(--yellow);
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: var(--yellow);
+      display: inline-block;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .hero-title {
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      min-height: 1.1em;
+    }
+    .cursor {
+      display: inline-block;
+      width: 10px; height: 0.8em;
+      background: var(--yellow);
+      border: 2px solid var(--primary);
+      margin-left: 6px; vertical-align: baseline;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-role {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--yellow);
+      border: 3px solid var(--primary);
+      padding: 5px 14px;
+      font-weight: 900; font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 #000;
+      transform: rotate(-1deg);
+      margin-bottom: 20px;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .hero-role:hover { transform: rotate(0deg) scale(1.02); }
+    .hero-desc {
+      border: 3px solid var(--primary);
+      background: var(--white);
+      box-shadow: 4px 4px 0 #000;
+      padding: 16px;
+      font-size: 13px; font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .tech-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .photo-card {
+      background: var(--white);
+      border: 4px solid var(--primary);
+      box-shadow: 8px 8px 0 #000;
+      padding: 12px;
+      max-width: 320px;
+      margin: 0 auto;
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+    }
+    .photo-card:hover {
+      transform: translate(-4px, -4px) rotate(0.6deg);
+      box-shadow: 12px 12px 0 #000;
+    }
+    .photo-card .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface-container);
+      border-bottom: 2px solid var(--primary);
+      padding: 6px 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .photo-card img {
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+      border: 2px solid var(--primary);
+      background: #1a1a1a;
+    }
+    .photo-card .bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px; font-weight: 900;
+      margin-top: 8px;
+    }
+
+    /* ==== ABOUT ==== */
+    #about { background: var(--surface); }
+    .about-grid { display: grid; gap: 24px; }
+    @media (min-width: 768px) { .about-grid { grid-template-columns: 1.3fr 1fr; } }
+    .card-header {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px; font-weight: 900; text-transform: uppercase;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px; margin-bottom: 14px;
+    }
+    .about-quote {
+      border-left: 4px solid var(--primary);
+      padding-left: 16px;
+      font-size: 13px; font-weight: 500;
+      line-height: 1.75;
+    }
+    .about-quote p { margin-bottom: 12px; }
+    .about-quote p:last-child { margin-bottom: 0; }
+    .data-list { list-style: none; font-family: 'Space Mono', monospace; font-size: 12px; }
+    .data-list li { padding: 9px 0; border-bottom: 1px dashed rgba(0,0,0,0.25); display: flex; gap: 8px; }
+    .data-list li:last-child { border-bottom: none; }
+    .data-list li b { display: inline-block; min-width: 115px; flex-shrink: 0; }
+
+    /* ==== PKL ==== */
+    #pkl { background: var(--surface-paper); }
+    .pkl-grid { display: grid; gap: 20px; }
+    @media (min-width: 768px) { .pkl-grid { grid-template-columns: repeat(3, 1fr); } }
+    .pkl-card h3 {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 15px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .pkl-icon-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px;
+      background: var(--yellow);
+      border: 2px solid var(--primary);
+      box-shadow: 2px 2px 0 #000;
+      flex-shrink: 0;
+    }
+    .pkl-card p { font-family: 'Space Mono', monospace; font-size: 12px; line-height: 1.65; }
+
+    /* ==== SKILLS ==== */
+    #skills { background: var(--surface); }
+    .skill-group-title {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px; font-weight: 900;
+      text-transform: uppercase;
+      background: var(--primary); color: var(--white);
+      padding: 5px 12px;
+      margin: 0 0 16px 0;
+      box-shadow: 3px 3px 0 var(--yellow);
+    }
+    .skill-grid { display: grid; gap: 14px; margin-bottom: 28px; }
+    @media (min-width: 640px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
+    .skill-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--white);
+      border: 2px solid var(--primary);
+      box-shadow: 3px 3px 0 #000;
+      padding: 14px;
+      transition: background 0.2s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
+    }
+    .skill-item:hover {
+      background: #FFF4B8;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #000;
+    }
+    .skill-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px;
+      background: var(--surface-paper);
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .skill-item h4 { font-size: 14px; text-transform: uppercase; }
+    .skill-item p { font-family: 'Space Mono', monospace; font-size: 11px; margin-top: 4px; line-height: 1.5; }
+
+    /* ==== SOFT SKILL ==== */
+    .soft-grid { display: grid; gap: 12px; }
+    @media (min-width: 640px) { .soft-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .soft-grid { grid-template-columns: repeat(4, 1fr); } }
+    .soft-item {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--yellow);
+      border: 2px solid var(--primary);
+      box-shadow: 3px 3px 0 #000;
+      padding: 13px 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px; font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+    }
+    .soft-item:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 5px 5px 0 #000;
+    }
+
+    /* ==== CONTACT ==== */
+    #contact { background: var(--surface-paper); }
+    .contact-grid { display: grid; gap: 24px; }
+    @media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-list { list-style: none; font-family: 'Space Mono', monospace; font-size: 13px; }
+    .contact-list li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px dashed rgba(0,0,0,0.2);
+    }
+    .contact-list li:last-child { border-bottom: none; }
+    .contact-list a {
+      color: var(--primary); font-weight: 700; text-decoration: underline;
+      padding: 1px 4px;
+      transition: background 0.2s ease;
+    }
+    .contact-list a:hover { background: var(--yellow); }
+    .form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .form-field label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; font-weight: 900; text-transform: uppercase;
+    }
+    .form-field input, .form-field textarea {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px; padding: 10px 12px;
+      border: 2px solid var(--primary);
+      background: var(--surface-paper);
+      box-shadow: 2px 2px 0 #000;
+      outline: none;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-field input:focus, .form-field textarea:focus {
+      background: var(--white);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #000;
+    }
+    .form-field textarea { resize: vertical; }
+
+    /* ==== FOOTER ==== */
+    footer {
+      background: var(--surface-container);
+      border-top: 3px solid var(--primary);
+      padding: 24px 16px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .footer-inner p { font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; }
+
+    /* ==== SMOOTH SCROLL REVEAL ==== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays for grid items */
+    .delay-1 { transition-delay: 0.06s; }
+    .delay-2 { transition-delay: 0.12s; }
+    .delay-3 { transition-delay: 0.18s; }
+    .delay-4 { transition-delay: 0.24s; }
+    .delay-5 { transition-delay: 0.30s; }
+    .delay-6 { transition-delay: 0.36s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SPLASH ===== -->
+  <div id="splash" title="Klik untuk melewati">
+    <div class="splash-box">
+      <div class="splash-dots">
+        <span></span><span></span><span></span>
+        <span class="path">edi@smk:~$</span>
+      </div>
+      <div class="splash-logo">
+        <svg class="icon icon-md" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        EDI.DEV
+      </div>
+      <div class="splash-term" id="splashTerm"></div>
+      <div class="splash-hint">
+        <span>Klik di mana saja untuk lewati</span>
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        EDI.DEV
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+        <span>MENU</span>
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav id="mainNav">
+        <a href="#about">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          PROFIL
+        </a>
+        <a href="#pkl">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          PKL
+        </a>
+        <a href="#skills">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          SKILL
+        </a>
+        <a href="#contact">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          KONTAK
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="hazard"></div>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-status">
+            <span class="status-dot"></span>
+            <span>SISWA SMK // SIAP PKL</span>
+          </div>
+          <h1 class="hero-title">
+            <span id="typing">I KOMANG EDI MAHENDRA</span><span class="cursor"></span>
+          </h1>
+          <div class="hero-role">
+            <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            <span>SISWA TJKT — IT & TEKNISI</span>
+          </div>
+          <div class="hero-desc">
+            Halo! Saya <b>I Komang Edi Mahendra</b>, siswa <b>SMK TI Bali Global Karangasem</b> jurusan
+            <b>Teknik Jaringan Komputer & Telekomunikasi (TJKT)</b>. Saya sedang mencari kesempatan
+            <b>Praktik Kerja Lapangan (PKL)</b> di bidang IT Support, jaringan komputer, maupun teknisi perangkat.
+          </div>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">
+              <span>HUBUNGI SAYA</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#pkl" class="btn outline">
+              <span>INFO PKL</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </a>
+          </div>
+          <div>
+            <div class="tech-label">[ BIDANG MINAT ] :</div>
+            <div>
+              <span class="tag yellow">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="1"/><rect x="2" y="14" width="20" height="8" rx="1"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                JARINGAN KOMPUTER
+              </span>
+              <span class="tag">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="9" y="9" width="6" height="6"/></svg>
+                PERAKITAN & HARDWARE
+              </span>
+              <span class="tag">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                TROUBLESHOOTING
+              </span>
+              <span class="tag yellow">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                FOTOGRAFI
+              </span>
+              <span class="tag">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                AI PROMPTING
+              </span>
+              <span class="tag yellow">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                VIBE CODING
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="photo-card">
+            <div class="top-bar">
+              <span>FOTO_EDI.JPG</span>
+              <span>BALI, ID</span>
+            </div>
+            <!-- GANTI src di bawah dengan file foto Anda, contoh: src="foto-edi.jpg" -->
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'><rect width='300' height='400' fill='%231a1a1a'/><circle cx='150' cy='145' r='55' fill='%23FFE600'/><path d='M65 340 C65 260, 235 260, 235 340' fill='%23FFE600'/><text x='150' y='378' font-family='monospace' font-size='16' font-weight='bold' fill='%23fffdf7' text-anchor='middle'>GANTI FOTO ANDA</text></svg>"
+                 alt="Foto I Komang Edi Mahendra" />
+            <div class="bottom">
+              <svg width="54" height="12" viewBox="0 0 54 12" fill="#1a1a1a">
+                <rect x="0" y="0" width="3" height="12"/>
+                <rect x="5" y="0" width="1" height="12"/>
+                <rect x="9" y="0" width="4" height="12"/>
+                <rect x="16" y="0" width="2" height="12"/>
+                <rect x="21" y="0" width="1" height="12"/>
+                <rect x="25" y="0" width="3" height="12"/>
+                <rect x="31" y="0" width="2" height="12"/>
+                <rect x="36" y="0" width="4" height="12"/>
+                <rect x="43" y="0" width="1" height="12"/>
+                <rect x="47" y="0" width="3" height="12"/>
+              </svg>
+              <span>I KOMANG EDI M.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>01 // PROFIL SAYA</span>
+        </h2>
+        <div class="about-grid">
+          <div class="card reveal delay-1">
+            <h3 class="card-header">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>TENTANG SAYA</span>
+            </h3>
+            <div class="about-quote">
+              <p>
+                Saya merupakan siswa SMK jurusan <b>Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</b>
+                yang memiliki minat besar dalam bidang <b>teknologi informasi</b> dan <b>digital kreatif</b>.
+                Saya memiliki pengetahuan dasar mengenai jaringan komputer, pembuatan kabel LAN, perakitan PC,
+                pengenalan komponen internal komputer dan laptop, instalasi sistem operasi, serta
+                <b>troubleshooting perangkat</b>.
+              </p>
+              <p>
+                Selain bidang teknis, saya juga memiliki ketertarikan dalam <b>fotografi</b> dan
+                pengoperasian kamera, <b>AI Prompting</b>, serta <b>Vibe Coding</b> untuk pengembangan
+                website dan aplikasi.
+              </p>
+              <p>
+                Melalui kegiatan <b>Praktik Kerja Lapangan (PKL)</b>, saya ingin memperluas wawasan,
+                memperdalam pemahaman mengenai fungsi dan cara kerja setiap komponen, mempelajari
+                penggunaan berbagai perangkat secara langsung, serta meningkatkan kemampuan dalam
+                mengoperasikan, merawat, dan menangani permasalahan perangkat teknologi. Saya memiliki
+                semangat belajar tinggi, rasa ingin tahu, mudah beradaptasi, dan bertanggung jawab.
+              </p>
+            </div>
+          </div>
+          <div class="card reveal delay-2">
+            <h3 class="card-header">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+              <span>DATA DIRI</span>
+            </h3>
+            <ul class="data-list">
+              <li><b>Nama Lengkap</b> <span>I Komang Edi Mahendra</span></li>
+              <li><b>Sekolah</b> <span>SMK TI Bali Global Karangasem</span></li>
+              <li><b>Jurusan</b> <span>TJKT</span></li>
+              <li><b>Kelas</b> <span>XI</span></li>
+              <li><b>Domisili</b> <span>Karangasem, Bali</span></li>
+              <li><b>Status</b> <span>Mencari Tempat PKL</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PKL ===== -->
+    <section id="pkl">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>02 // INFORMASI PKL</span>
+        </h2>
+        <div class="pkl-grid">
+          <div class="card pkl-card reveal delay-1">
+            <h3>
+              <span class="pkl-icon-badge">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </span>
+              <span>Tujuan PKL</span>
+            </h3>
+            <p>Memperluas wawasan, memperdalam pemahaman fungsi & cara kerja komponen, serta belajar menangani perangkat teknologi secara langsung di industri.</p>
+          </div>
+          <div class="card pkl-card reveal delay-2">
+            <h3>
+              <span class="pkl-icon-badge">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="1"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span>Durasi PKL</span>
+            </h3>
+            <p>Sesuai ketentuan sekolah, umumnya <b>3–6 bulan</b>. Jadwal mulai dapat disesuaikan dengan kebutuhan perusahaan.</p>
+          </div>
+          <div class="card pkl-card reveal delay-3">
+            <h3>
+              <span class="pkl-icon-badge">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span>Lokasi</span>
+            </h3>
+            <p>Bersedia <b>WFO</b> di area Karangasem / Bali, maupun <b>WFH / hybrid</b> sesuai kebijakan instansi.</p>
+          </div>
+          <div class="card pkl-card reveal delay-4">
+            <h3>
+              <span class="pkl-icon-badge">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </span>
+              <span>Posisi yang Dicari</span>
+            </h3>
+            <p>Teknisi Jaringan, IT Support, Teknisi Komputer/Laptop, Network Administrator, atau bidang kreatif digital.</p>
+          </div>
+          <div class="card pkl-card reveal delay-5">
+            <h3>
+              <span class="pkl-icon-badge">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span>Berkas Siap</span>
+            </h3>
+            <p>Surat pengantar PKL resmi dari sekolah, CV, dan portofolio ini siap dikirim kapan saja.</p>
+          </div>
+          <div class="card pkl-card reveal delay-6">
+            <h3>
+              <span class="pkl-icon-badge">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span>Kontak Cepat</span>
+            </h3>
+            <p>Dapat dihubungi langsung melalui <b>WhatsApp</b> atau <b>email</b> yang tertera di bawah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>03 // SKILL & KEMAMPUAN</span>
+        </h2>
+
+        <!-- Hard skill teknis -->
+        <div class="reveal">
+          <div class="skill-group-title">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="1"/><rect x="2" y="14" width="20" height="8" rx="1"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <span>A. TEKNIS & JARINGAN</span>
+          </div>
+          <div class="skill-grid">
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div>
+                <h4>Jaringan Komputer</h4>
+                <p>Dasar LAN, topologi, dan konfigurasi IP address</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div>
+                <h4>Pembuatan Kabel LAN</h4>
+                <p>Crimping konektor RJ45 (straight & crossover)</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </div>
+              <div>
+                <h4>Perakitan PC</h4>
+                <p>Pemasangan komponen hardware dan pengecekan POST</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <h4>Komponen Internal</h4>
+                <p>Pengenalan fungsi komponen internal PC & laptop</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div>
+                <h4>Instalasi Sistem Operasi</h4>
+                <p>Instalasi Windows, driver, dan Linux dasar</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div>
+                <h4>Troubleshooting Perangkat</h4>
+                <p>Identifikasi, perawatan, & perbaikan masalah dasar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital kreatif -->
+        <div class="reveal">
+          <div class="skill-group-title">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>B. DIGITAL KREATIF</span>
+          </div>
+          <div class="skill-grid">
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div>
+                <h4>Fotografi & Kamera</h4>
+                <p>Pengoperasian kamera dan komposisi dasar</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </div>
+              <div>
+                <h4>AI Prompting</h4>
+                <p>Menyusun prompt terstruktur untuk produktivitas AI</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <h4>Vibe Coding</h4>
+                <p>Pengembangan website & aplikasi</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div>
+                <h4>Microsoft Office</h4>
+                <p>Pengolahan dokumen & data (Word, Excel, PowerPoint)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soft skill -->
+        <div class="reveal">
+          <div class="skill-group-title">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>C. KARAKTER & SOFT SKILL</span>
+          </div>
+          <div class="soft-grid">
+            <div class="soft-item">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>Semangat Belajar Tinggi</span>
+            </div>
+            <div class="soft-item">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Rasa Ingin Tahu</span>
+            </div>
+            <div class="soft-item">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>Mudah Beradaptasi</span>
+            </div>
+            <div class="soft-item">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <span>Bertanggung Jawab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>04 // HUBUNGI SAYA</span>
+        </h2>
+        <div class="contact-grid">
+          <div class="card reveal delay-1">
+            <h3 class="card-header">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>KONTAK LANGSUNG</span>
+            </h3>
+            <ul class="contact-list">
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span>WA : <a href="https://wa.me/6285808760688" target="_blank" rel="noopener">0858-0876-0688</a></span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Email : <a href="mailto:Ryedzoffc@gmail.com">Ryedzoffc@gmail.com</a></span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Sekolah : SMK TI Bali Global Karangasem</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Alamat : Karangasem, Bali</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card reveal delay-2">
+            <h3 class="card-header">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>FORM PESAN</span>
+            </h3>
+            <form id="contactForm">
+              <div class="form-field">
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama" required placeholder="Nama Anda" />
+              </div>
+              <div class="form-field">
+                <label>Email / Instansi</label>
+                <input type="text" name="instansi" required placeholder="Email atau nama perusahaan" />
+              </div>
+              <div class="form-field">
+                <label>Pesan / Tawaran PKL</label>
+                <textarea name="pesan" rows="4" required placeholder="Tulis pesan..."></textarea>
+              </div>
+              <button type="submit" class="btn" style="width:100%; justify-content:center;">
+                <span>KIRIM VIA WHATSAPP</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 I KOMANG EDI MAHENDRA. PORTOFOLIO PKL.</p>
+      <a href="#" class="btn outline">
+        <span>BACK TO TOP</span>
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPT ===== -->
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+
+    // Splash Screen
+    const splashTerm = document.getElementById('splashTerm');
+    const splash = document.getElementById('splash');
+    const lines = [
+      '$ init portofolio-pkl',
+      '$ sekolah: SMK TI Bali Global Karangasem',
+      '$ jurusan: TJKT — Kelas XI',
+      '$ status: siap PKL_'
+    ];
+    let li = 0;
+    let splashFinished = false;
+
+    function finishSplash() {
+      if (splashFinished) return;
+      splashFinished = true;
+      splash.classList.add('hide');
+      startTypingName();
+    }
+
+    splash.addEventListener('click', finishSplash);
+
+    function typeLine() {
+      if (splashFinished) return;
+      if (li >= lines.length) {
+        setTimeout(finishSplash, 450);
+        return;
+      }
+      const p = document.createElement('p');
+      p.innerHTML = lines[li].replace('$', '<span class="p">$</span>');
+      splashTerm.appendChild(p);
+      li++;
+      setTimeout(typeLine, 300);
+    }
+    setTimeout(typeLine, 220);
+
+    // Typing Hero Name (Smooth requestAnimationFrame timing)
+    const typed = document.getElementById('typing');
+    const fullName = 'I KOMANG EDI MAHENDRA';
+    let typingStarted = false;
+
+    function startTypingName() {
+      if (typingStarted) return;
+      typingStarted = true;
+      typed.textContent = '';
+      let i = 0;
+      let lastTime = 0;
+      const charDelay = 55;
+
+      function step(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        if (timestamp - lastTime >= charDelay) {
+          if (i <= fullName.length) {
+            typed.textContent = fullName.slice(0, i);
+            i++;
+            lastTime = timestamp;
+          } else {
+            return;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Smooth Reveal on Scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach(el => io.observe(el));
+
+    // Form -> WhatsApp
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const nama = data.get('nama');
+      const instansi = data.get('instansi');
+      const pesan = data.get('pesan');
+      const nomorWA = '6285808760688';
+      const text = `Halo Edi, saya ${nama} dari ${instansi}.\n\n${pesan}`;
+      window.open('https://wa.me/' + nomorWA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  </script>
+
+</body>
+</html>
